@@ -14,11 +14,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import woowacourse.kanban.board.data.sampleTasks
-import woowacourse.kanban.board.domain.Tag
-import woowacourse.kanban.board.domain.Task
-import woowacourse.kanban.board.domain.TaskAssignee
-import woowacourse.kanban.board.domain.TaskDescription
-import woowacourse.kanban.board.domain.TaskTitle
 import woowacourse.kanban.board.ui.TaskCard
 
 @Composable

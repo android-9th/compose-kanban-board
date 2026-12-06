@@ -17,10 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 @Composable
-fun TagChip(
-    tagName: String,
-    modifier: Modifier = Modifier,
-) {
+fun TagChip(tagName: String, modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .clip(shape = CircleShape)
@@ -38,9 +35,7 @@ fun TagChip(
 
 @Preview
 @Composable
-private fun TagChipPreview(
-    @PreviewParameter(TagParameterProvider::class) tagName: String,
-) {
+private fun TagChipPreview(@PreviewParameter(TagParameterProvider::class) tagName: String) {
     TagChip(tagName = tagName)
 }
 

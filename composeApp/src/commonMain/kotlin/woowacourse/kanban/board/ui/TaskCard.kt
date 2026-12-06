@@ -32,8 +32,7 @@ fun TaskCard(
     description: String? = null,
     tags: List<String> = emptyList(),
     assignee: String,
-
-    ) {
+) {
     Column(
         modifier = modifier
             .border(
@@ -63,7 +62,7 @@ fun TaskCard(
             )
         }
 
-        if(tags.isNotEmpty()) {
+        if (tags.isNotEmpty()) {
             FlowRow(
                 modifier = Modifier,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
