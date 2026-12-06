@@ -18,7 +18,6 @@ import androidx.compose.ui.unit.sp
 fun TagChip(
     tag: String,
     modifier: Modifier = Modifier,
-    maxLength: Int = 5,
 ) {
     Box(
         modifier = modifier
@@ -26,7 +25,7 @@ fun TagChip(
             .background(Color(0xFFF3F4F6)),
     ) {
         Text(
-            text = tag.take(maxLength),
+            text = tag,
             fontSize = 12.sp,
             fontWeight = FontWeight.Normal,
             modifier = Modifier.padding(horizontal = 7.dp, vertical = 5.dp),
@@ -39,14 +38,5 @@ fun TagChip(
 private fun TagChipPreview() {
     TagChip(
         tag = "안녕",
-    )
-}
-
-@Preview(showBackground = false)
-@Composable
-private fun LengthOverTagChipPreview() {
-    TagChip(
-        tag = "안녕하세요요요요요요요요요요요요요요",
-        maxLength = 5,
     )
 }

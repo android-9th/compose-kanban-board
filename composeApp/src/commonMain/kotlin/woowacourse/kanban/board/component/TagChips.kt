@@ -11,17 +11,15 @@ import androidx.compose.ui.unit.dp
 fun TagChips(
     tags: List<String>,
     modifier: Modifier = Modifier,
-    maxTagCount: Int = 5,
 ) {
     FlowRow(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        tags.take(maxTagCount)
-            .forEach { tag ->
-                TagChip(tag = tag)
-            }
+        tags.forEach { tag ->
+            TagChip(tag = tag)
+        }
     }
 }
 
@@ -30,14 +28,5 @@ fun TagChips(
 private fun TagChipsPreview() {
     TagChips(
         tags = listOf("첫번째", "두번재", "세번째", "네번째", "다섯번째"),
-    )
-}
-
-@Preview(widthDp = 200)
-@Composable
-private fun MaxCountOverTagChipsPreview() {
-    TagChips(
-        tags = listOf("첫번째", "두번재", "세번째", "네번째", "다섯번째", "여섯번째"),
-        maxTagCount = 3,
     )
 }
