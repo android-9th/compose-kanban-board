@@ -2,7 +2,6 @@ package woowacourse.kanban.board.domain
 
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldBeEmpty
-import io.kotest.matchers.collections.shouldHaveSize
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.throwable.shouldHaveMessage
@@ -13,6 +12,7 @@ class TaskTest {
     private val assignee = TaskAssignee("아 예?")
     val description = TaskDescription("티 원")
     val tags = listOf(Tag("젠 지"))
+    val fullTags = listOf(Tag("젠 지"), Tag("젠 지"), Tag("젠 지"), Tag("젠 지"), Tag("젠 지"))
     val errorTags = listOf(Tag("젠 지"), Tag("젠 지"), Tag("젠 지"), Tag("젠 지"), Tag("젠 지"), Tag("젠 지"))
 
     @Test
@@ -40,7 +40,7 @@ class TaskTest {
 
     @Test
     fun `태그는 5개까지 가질 수 있다`() {
-        val task = Task(title = title, tags = tags, assignee = assignee)
+        val task = Task(title = title, tags = fullTags, assignee = assignee)
 
         task.tags.size shouldBe 5
     }
