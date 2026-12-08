@@ -2,8 +2,8 @@ package woowacourse.kanban.board.domain
 
 class Task(
     val title: TaskTitle,
-    val description: TaskDescription? = null,
-    val tags: List<Tag> = emptyList(),
+    val description: TaskDescription?,
+    val tags: List<Tag>,
     val assignee: TaskAssignee
 ) {
     init {
