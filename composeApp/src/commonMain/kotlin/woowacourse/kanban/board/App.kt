@@ -12,45 +12,40 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import woowacourse.kanban.board.component.KanbanCard
-import woowacourse.kanban.board.model.Assignee
 import woowacourse.kanban.board.model.Tag
-import woowacourse.kanban.board.model.Tags
 import woowacourse.kanban.board.model.Task
-import woowacourse.kanban.board.model.Title
 
 @Composable
 @Preview
 fun App() {
     val tasks = listOf(
         Task(
-            title = Title("LazyColumn 컴포넌트 구현"),
+            title = "LazyColumn 컴포넌트 구현",
             description = "세로 스크롤 가능한 리스트 컴포넌트를 만들고 성능 최적화를 적용합니다.",
-            assignee = Assignee("다이노"),
-            tags = Tags(listOf(Tag("컴포넌트"), Tag("성능"))),
+            assignee = "다이노",
+            tags = listOf(Tag("컴포넌트"), Tag("성능")),
         ),
         Task(
-            title = Title("LazyColumn 컴포넌트 구현"),
+            title = "LazyColumn 컴포넌트 구현",
             description = null,
-            assignee = Assignee("다이노"),
-            tags = Tags(listOf(Tag("컴포넌트"), Tag("성능"))),
+            assignee = "다이노",
+            tags = listOf(Tag("컴포넌트"), Tag("성능")),
         ),
         Task(
-            title = Title("LazyColumn 컴포넌트 구현"),
+            title = "LazyColumn 컴포넌트 구현",
             description = "세로 스크롤 가능한 리스트 컴포넌트를 만들고 성능 최적화를 적용합니다.",
-            assignee = Assignee("다이노"),
-            tags = Tags(emptyList()),
+            assignee = "다이노",
         ),
         Task(
-            title = Title("LazyColumn 컴포넌트 구현"),
+            title = "LazyColumn 컴포넌트 구현",
             description = null,
-            assignee = Assignee("다이노"),
-            tags = Tags(emptyList()),
+            assignee = "다이노",
         ),
         Task(
-            title = Title("너무너무 긴 제목은 한 줄까지만 노출 너무너무 긴 제목은 한 줄까지만 노출"),
+            title = "너무너무 긴 제목은 한 줄까지만 노출 너무너무 긴 제목은 한 줄까지만 노출",
             description = "너무너무너무 긴 설명은 두 줄까지만 노출하고 말줄임표로 처리합니다 두 줄까지만 노출하고 말줄임표로 처리합니다",
-            assignee = Assignee("너무너무너무 긴 담당자도 한 줄 너무너무너무 긴 담당자도 한 줄"),
-            tags = Tags(listOf(Tag("너무너무"), Tag("긴 태그"), Tag("최대로"), Tag("5자까지"), Tag("5개제한임"))),
+            assignee = "너무너무너무 긴 담당자도 한 줄 너무너무너무 긴 담당자도 한 줄",
+            tags = listOf(Tag("너무너무"), Tag("긴 태그"), Tag("최대로"), Tag("5자까지"), Tag("5개제한임")),
         ),
     )
 
@@ -64,10 +59,10 @@ fun App() {
     ) {
         tasks.forEach { task ->
             KanbanCard(
-                title = task.title.value,
-                assignee = task.assignee.name,
+                title = task.title,
+                assignee = task.assignee,
                 description = task.description,
-                tags = task.tags.value.map { it.value },
+                tags = task.tags.map { it.value },
                 modifier = Modifier.width(286.dp),
             )
         }
