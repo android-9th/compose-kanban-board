@@ -14,6 +14,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -33,12 +34,15 @@ fun TaskCard(
     assignee: String,
     modifier: Modifier = Modifier,
 ) {
+    val cardShape = RoundedCornerShape(10.dp)
+
     Column(
         modifier = modifier
+            .clip(shape = cardShape)
             .border(
                 width = 1.dp,
                 color = Color.CardBorder,
-                shape = RoundedCornerShape(10.dp),
+                shape = cardShape
             ).padding(17.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
