@@ -33,12 +33,21 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+
+            // Icons
+            implementation(libs.compose.material.icons)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
             implementation(libs.assertj.core)
             @OptIn(ExperimentalComposeLibrary::class)
             implementation(compose.uiTest)
+
+            // Junit
+            implementation(project.dependencies.platform(libs.junit.bom))
+            implementation(libs.junit.jupiter)
+            implementation(libs.junit.jupiter.params)
+            runtimeOnly(libs.junit.platform.launcher)
         }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
@@ -57,6 +66,10 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_21
         targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    tasks.named<Test>("jvmTest") {
+        useJUnitPlatform()
     }
 }
 
