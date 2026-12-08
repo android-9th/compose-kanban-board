@@ -27,11 +27,11 @@ import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun TaskCard(
-    modifier: Modifier = Modifier,
     title: String,
-    description: String? = null,
-    tags: List<String> = emptyList(),
+    description: String?,
+    tags: List<String>,
     assignee: String,
+    modifier: Modifier = Modifier,
 ) {
     Column(
         modifier = modifier
