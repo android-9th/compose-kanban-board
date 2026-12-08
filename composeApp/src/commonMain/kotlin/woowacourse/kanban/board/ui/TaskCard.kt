@@ -68,7 +68,6 @@ fun TaskCard(
 
         if (tags.isNotEmpty()) {
             FlowRow(
-                modifier = Modifier,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
