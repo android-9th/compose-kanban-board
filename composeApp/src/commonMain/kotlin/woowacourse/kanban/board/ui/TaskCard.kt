@@ -54,7 +54,7 @@ fun TaskCard(
             overflow = TextOverflow.Ellipsis,
         )
 
-        description?.let {
+        if(description != null) {
             Text(
                 text = description,
                 color = Color.TextTertiary,
