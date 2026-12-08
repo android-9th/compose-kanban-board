@@ -2,6 +2,8 @@ package woowacourse.kanban.board.model
 
 import org.assertj.core.api.Assertions.assertThat
 import org.assertj.core.api.Assertions.assertThatThrownBy
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 import kotlin.test.Test
 
 class TagTest {
@@ -14,9 +16,9 @@ class TagTest {
         assertThat(tagValue).isEqualTo(tag.value)
     }
 
-    @Test
-    fun `태그가 비어있다면 객체가 생성되지 않고 예외가 발생한다`() {
-        val tagValue = ""
+    @ParameterizedTest
+    @ValueSource(strings = ["", " ", "   ", "\t", "\n", "\r\n", " \t\n "])
+    fun `태그가 비어있다면 객체가 생성되지 않고 예외가 발생한다`(tagValue: String) {
 
         assertThatThrownBy {
             Tag(tagValue)
