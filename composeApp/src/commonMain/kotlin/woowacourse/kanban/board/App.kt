@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import woowacourse.kanban.board.component.KanbanCard
+import woowacourse.kanban.board.ui.component.card.KanbanCard
 import woowacourse.kanban.board.model.Tag
 import woowacourse.kanban.board.model.Task
 
