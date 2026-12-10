@@ -1,4 +1,4 @@
-package woowacourse.kanban.board.ui
+package woowacourse.kanban.board.ui.shared
 
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape

@@ -22,6 +22,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import woowacourse.kanban.board.ui.shared.CardBorder
+import woowacourse.kanban.board.ui.shared.Divider
+import woowacourse.kanban.board.ui.shared.ProfileIcon
+import woowacourse.kanban.board.ui.shared.TagChip
+import woowacourse.kanban.board.ui.shared.TextPrimary
+import woowacourse.kanban.board.ui.shared.TextSecondary
+import woowacourse.kanban.board.ui.shared.TextTertiary
 
 @Composable
 fun TaskCard(
