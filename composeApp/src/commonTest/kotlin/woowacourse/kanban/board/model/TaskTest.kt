@@ -13,7 +13,7 @@ class TaskTest {
         val assignee = "볼트"
         val description = "hello"
 
-        val task = Task(title = title, description =  description, assignee = assignee)
+        val task = Task(title = title, description = description, assignee = assignee)
 
         assertThat(task.title).isEqualTo(title)
         assertThat(task.assignee).isEqualTo(assignee)
@@ -41,16 +41,30 @@ class TaskTest {
     }
 
     @Test
-    fun `태그가 5개 이상이면 Task가 생성되지 않고 예외가 발생한다`() {
+    fun `태그가 5개가 넘어가면 Task가 생성되지 않고 예외가 발생한다`() {
         assertThatThrownBy {
             Task(
                 title = "제목제목",
                 description = null,
                 assignee = "볼트",
-                tags = listOf(Tag("1"), Tag("2"), Tag("3"), Tag("4"), Tag("5"), Tag("6")),
+                tags = listOf("1", "2", "3", "4", "5", "6"),
             )
         }
             .isInstanceOf(IllegalArgumentException::class.java)
             .hasMessage("태그는 최대 5개까지 지정할 수 있습니다.")
+    }
+
+    @Test
+    fun `태그가 5글자가 넘어가면 Task가 생성되지 않고 예외가 발생한다`() {
+        assertThatThrownBy {
+            Task(
+                title = "제목제목",
+                description = null,
+                assignee = "볼트",
+                tags = listOf("123456"),
+            )
+        }
+            .isInstanceOf(IllegalArgumentException::class.java)
+            .hasMessage("태그는 5 자 이하여야 합니다.")
     }
 }
