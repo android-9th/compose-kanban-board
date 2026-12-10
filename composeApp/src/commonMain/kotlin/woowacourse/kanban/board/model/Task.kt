@@ -17,5 +17,11 @@ data class Task(
     companion object {
         const val MAX_TAG_LENGTH = 5
         const val MAX_TAG_SIZE = 5
+
+        fun isValidTitle(title: String): Boolean = title.isNotBlank()
+
+        fun isValidTags(tags: List<String>): Boolean = tags.size <= MAX_TAG_SIZE
+
+        fun isValidTag(tag: String): Boolean = tag.isNotBlank() && tag.length <= MAX_TAG_LENGTH
     }
 }
