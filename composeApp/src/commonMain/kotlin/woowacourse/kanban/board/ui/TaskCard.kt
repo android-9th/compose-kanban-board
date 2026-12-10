@@ -5,11 +5,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,9 +22,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kanbanboard.composeapp.generated.resources.Res
-import kanbanboard.composeapp.generated.resources.ic_default_profile_circle_24
-import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun TaskCard(
@@ -80,14 +78,10 @@ fun TaskCard(
             HorizontalDivider(thickness = 1.dp, color = Color.Divider)
             Row(
                 modifier = Modifier.padding(vertical = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
-                    painter = painterResource(Res.drawable.ic_default_profile_circle_24),
-                    tint = Color.DefaultProfileIcon,
-                    contentDescription = null,
-                )
+                ProfileIcon()
+                Spacer(modifier = Modifier.size(8.dp))
                 Text(
                     text = assignee,
                     color = Color.TextSecondary,
