@@ -1,4 +1,4 @@
-package woowacourse.kanban.board.ui
+package woowacourse.kanban.board.ui.board
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
@@ -22,7 +21,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import woowacourse.kanban.board.ui.shared.CardBorder
+import woowacourse.kanban.board.ui.shared.UnselectableCardBorder
 import woowacourse.kanban.board.ui.shared.Divider
 import woowacourse.kanban.board.ui.shared.ProfileIcon
 import woowacourse.kanban.board.ui.shared.TagChip
@@ -45,7 +44,7 @@ fun TaskCard(
             .clip(shape = cardShape)
             .border(
                 width = 1.dp,
-                color = Color.CardBorder,
+                color = Color.UnselectableCardBorder,
                 shape = cardShape
             ).padding(17.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -88,7 +87,7 @@ fun TaskCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 ProfileIcon()
-                Spacer(modifier = Modifier.size(8.dp))
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = assignee,
                     color = Color.TextSecondary,
