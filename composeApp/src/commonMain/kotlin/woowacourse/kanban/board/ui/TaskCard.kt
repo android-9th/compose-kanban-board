@@ -1,4 +1,4 @@
-package woowacourse.kanban.board
+package woowacourse.kanban.board.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -57,12 +57,12 @@ fun TaskCard(taskUiModel: TaskUiModel, modifier: Modifier = Modifier) {
                 maxLines = 2,
             )
         }
-        if (taskUiModel.visibleTags.isNotEmpty()) {
+        if (taskUiModel.tags.isNotEmpty()) {
             FlowRow(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                taskUiModel.visibleTags.forEach { content ->
+                taskUiModel.tags.forEach { content ->
                     Text(
                         text = content,
                         color = gray700,
