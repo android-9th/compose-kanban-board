@@ -10,7 +10,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import kanbanboard.composeapp.generated.resources.Res
@@ -19,21 +18,20 @@ import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun ProfileIcon(
-    modifier: Modifier = Modifier,
-    size: Dp = 24.dp,
+    modifier: Modifier = Modifier.size(24.dp),
 ) {
     Icon(
         painter = defaultProfileIconPainter(),
         tint = Color.DefaultProfileIcon,
         contentDescription = null,
-        modifier = modifier.size(size),
+        modifier = modifier,
     )
 }
 
 @Composable
 fun ProfileIcon(
     imageUrl: String,
-    modifier: Modifier = Modifier,
+    modifier: Modifier = Modifier.size(24.dp),
 ) {
     AsyncImage(
         model = imageUrl,
