@@ -36,8 +36,7 @@ fun TaskStatusSelector(
     ) {
         Row(
             modifier = Modifier
-                .fillMaxWidth()
-                .selectableGroup(),
+                .fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             TaskStatus.entries.forEach { status ->

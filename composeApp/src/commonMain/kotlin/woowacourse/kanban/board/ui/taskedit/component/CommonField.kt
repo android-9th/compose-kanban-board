@@ -23,7 +23,7 @@ fun CommonField(
     content: @Composable () -> Unit,
 ) {
     Column(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier,
     ) {
         Text(text = if (required) "$label *" else label)
 

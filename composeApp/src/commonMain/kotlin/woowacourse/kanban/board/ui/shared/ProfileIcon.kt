@@ -18,7 +18,7 @@ import org.jetbrains.compose.resources.painterResource
 
 @Composable
 fun ProfileIcon(
-    modifier: Modifier = Modifier.size(24.dp),
+    modifier: Modifier = Modifier,
 ) {
     Icon(
         painter = defaultProfileIconPainter(),
@@ -31,7 +31,7 @@ fun ProfileIcon(
 @Composable
 fun ProfileIcon(
     imageUrl: String,
-    modifier: Modifier = Modifier.size(24.dp),
+    modifier: Modifier = Modifier,
 ) {
     AsyncImage(
         model = imageUrl,

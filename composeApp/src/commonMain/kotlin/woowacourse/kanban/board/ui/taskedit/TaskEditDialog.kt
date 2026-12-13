@@ -140,6 +140,7 @@ private fun TaskEditDialogContent(
                 singleLine = true,
                 minLines = 1,
                 errorText = uiState.titleErrorMessage?.text,
+                modifier = Modifier.fillMaxWidth(),
             )
 
             InputTextField(
@@ -152,6 +153,7 @@ private fun TaskEditDialogContent(
                 singleLine = false,
                 minLines = 5,
                 errorText = null,
+                modifier = Modifier.fillMaxWidth(),
             )
 
             InputTextField(
@@ -164,6 +166,7 @@ private fun TaskEditDialogContent(
                 singleLine = true,
                 minLines = 1,
                 errorText = uiState.tagsErrorMessage?.text,
+                modifier = Modifier.fillMaxWidth(),
             )
 
             TaskStatusSelector(
@@ -172,6 +175,7 @@ private fun TaskEditDialogContent(
                 onValueChange = onStatusChange,
                 required = true,
                 helperText = null,
+                modifier = Modifier.fillMaxWidth(),
             )
 
             TaskAssigneeSelector(
@@ -181,6 +185,7 @@ private fun TaskEditDialogContent(
                 onValueChange = onAssigneeChange,
                 required = true,
                 helperText = null,
+                modifier = Modifier.fillMaxWidth(),
             )
         }
 
