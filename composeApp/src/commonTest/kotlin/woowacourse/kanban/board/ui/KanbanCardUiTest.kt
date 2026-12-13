@@ -4,7 +4,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.runComposeUiTest
-import woowacourse.kanban.board.component.KanbanCard
+import woowacourse.kanban.board.ui.component.card.KanbanCard
 import kotlin.test.Test
 
 @OptIn(ExperimentalTestApi::class)
