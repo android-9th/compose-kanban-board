@@ -26,6 +26,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -132,7 +133,9 @@ private fun NewDialogContent(
         onDismissRequest = onDismiss,
     ) {
         Column(
-            modifier = modifier,
+            modifier = modifier
+                .clip(RoundedCornerShape(10.dp))
+                .background(Color.White),
         ) {
             NewTaskDialogTitle(
                 onDismiss = onDismiss,
