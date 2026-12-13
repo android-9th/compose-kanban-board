@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
@@ -205,6 +206,7 @@ private fun NewDialogContent(
                     onValueChange = { onTagStringChange(it) },
                     maxLines = 1,
                     placeholder = "태그를 쉼표로 구분하여 입력하세요 (예 : 버그, 긴급)",
+                    isError = isTagsError,
                     modifier = Modifier.fillMaxWidth(),
                 )
 
@@ -315,6 +317,15 @@ private fun InputTextFiled(
             errorTextColor = Color.Red,
         ),
         isError = isError,
+        trailingIcon = {
+            if (isError) {
+                Icon(
+                    imageVector = Icons.Default.Warning,
+                    tint = Color.Red,
+                    contentDescription = "입력 값 에러",
+                )
+            }
+        },
     )
 }
 
