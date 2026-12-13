@@ -20,9 +20,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import woowacourse.kanban.board.domain.TaskAssignee
 import woowacourse.kanban.board.ui.shared.ProfileIcon
-import woowacourse.kanban.board.ui.shared.SelectedCardText
 import woowacourse.kanban.board.ui.shared.TextPrimary
-import woowacourse.kanban.board.ui.shared.UnSelectedCardText
 
 private const val COLUMN_COUNT = 3
 
