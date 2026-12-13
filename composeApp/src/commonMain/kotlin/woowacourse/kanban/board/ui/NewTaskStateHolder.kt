@@ -47,6 +47,7 @@ class NewTaskStateHolder(
         val parsedTags = rawTags.split(",").map { it.trim() }
         tagError = when {
             rawTags == this.rawTags -> null
+            rawTags.isEmpty() -> null
             parsedTags.any { it.isBlank() } -> "태그 형식이 올바르지 않습니다."
             parsedTags.distinct().size > 5 || parsedTags.any { it.length > 5 } -> "태그는 5자 이내로 5개까지만 등록할 수 있습니다."
             else -> null
