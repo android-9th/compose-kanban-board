@@ -1,4 +1,4 @@
-package woowacourse.kanban.board.ui
+package woowacourse.kanban.board.ui.shared
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

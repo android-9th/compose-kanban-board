@@ -4,12 +4,17 @@ class Task(
     val title: TaskTitle,
     val description: TaskDescription?,
     val tags: List<Tag>,
-    val assignee: TaskAssignee
+    val assignee: TaskAssignee,
 ) {
     init {
-        require(tags.size <= MAX_TAG_COUNT) { "업무 태그는 최대 ${MAX_TAG_COUNT}개 까지입니다." }
+        validateTagCount(tags.size)
     }
+
     companion object {
         const val MAX_TAG_COUNT = 5
+
+        fun validateTagCount(count: Int) {
+            if (count > MAX_TAG_COUNT) throw TagException.TooMany()
+        }
     }
 }

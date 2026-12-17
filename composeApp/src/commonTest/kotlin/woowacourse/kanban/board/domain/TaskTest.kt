@@ -1,10 +1,10 @@
 package woowacourse.kanban.board.domain
 
+import io.kotest.assertions.throwables.shouldNotThrowAny
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
-import io.kotest.matchers.throwable.shouldHaveMessage
 import kotlin.test.Test
 
 class TaskTest {
@@ -17,7 +17,12 @@ class TaskTest {
 
     @Test
     fun `설명과 태그를 생략하고 제목과 담당자만으로 업무를 생성할 수 있다`() {
-        val task = Task(title = title, assignee = assignee)
+        val task = Task(
+            title = title,
+            assignee = assignee,
+            description = null,
+            tags = emptyList(),
+        )
 
         task.title shouldBe title
         task.assignee shouldBe assignee
@@ -35,20 +40,44 @@ class TaskTest {
         )
 
         task.description shouldBe description
-        task.tags shouldBe listOf(Tag("젠 지"))
+        task.tags.map { it.value } shouldBe listOf("젠 지")
     }
 
     @Test
     fun `태그는 5개까지 가질 수 있다`() {
-        val task = Task(title = title, tags = fullTags, assignee = assignee)
+        val task = Task(
+            title = title,
+            tags = fullTags,
+            assignee = assignee,
+            description = null,
+        )
 
         task.tags.size shouldBe 5
     }
 
     @Test
     fun `태그가 6개 이상이면 예외가 발생한다`() {
-        shouldThrow<IllegalArgumentException> {
-            Task(title = title, tags = errorTags, assignee = assignee)
-        } shouldHaveMessage "업무 태그는 최대 5개 까지입니다."
+        shouldThrow<TagException.TooMany> {
+            Task(
+                title = title,
+                tags = errorTags,
+                assignee = assignee,
+                description = null,
+            )
+        }
+    }
+
+    @Test
+    fun `태그 개수가 5개 이하이면 검증을 통과한다`() {
+        shouldNotThrowAny {
+            Task.validateTagCount(5)
+        }
+    }
+
+    @Test
+    fun `태그 개수가 6개 이상이면 검증에서 예외가 발생한다`() {
+        shouldThrow<TagException.TooMany> {
+            Task.validateTagCount(6)
+        }
     }
 }
