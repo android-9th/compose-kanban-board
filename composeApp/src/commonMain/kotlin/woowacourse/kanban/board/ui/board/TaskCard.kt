@@ -1,15 +1,15 @@
-package woowacourse.kanban.board.ui
+package woowacourse.kanban.board.ui.board
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,9 +21,13 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kanbanboard.composeapp.generated.resources.Res
-import kanbanboard.composeapp.generated.resources.ic_default_profile_circle_24
-import org.jetbrains.compose.resources.painterResource
+import woowacourse.kanban.board.ui.shared.UnselectableCardBorder
+import woowacourse.kanban.board.ui.shared.Divider
+import woowacourse.kanban.board.ui.shared.ProfileIcon
+import woowacourse.kanban.board.ui.shared.TagChip
+import woowacourse.kanban.board.ui.shared.TextPrimary
+import woowacourse.kanban.board.ui.shared.TextSecondary
+import woowacourse.kanban.board.ui.shared.TextTertiary
 
 @Composable
 fun TaskCard(
@@ -40,7 +44,7 @@ fun TaskCard(
             .clip(shape = cardShape)
             .border(
                 width = 1.dp,
-                color = Color.CardBorder,
+                color = Color.UnselectableCardBorder,
                 shape = cardShape
             ).padding(17.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -80,14 +84,10 @@ fun TaskCard(
             HorizontalDivider(thickness = 1.dp, color = Color.Divider)
             Row(
                 modifier = Modifier.padding(vertical = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Icon(
-                    painter = painterResource(Res.drawable.ic_default_profile_circle_24),
-                    tint = Color.DefaultProfileIcon,
-                    contentDescription = null,
-                )
+                ProfileIcon()
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = assignee,
                     color = Color.TextSecondary,
